@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlphaStar 技术学习清单</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        .section h2 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .tech-card {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            border-left: 4px solid #667eea;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .tech-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        .tech-card h3 {
+            color: #333;
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+        
+        .tech-card .english {
+            color: #666;
+            font-style: italic;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+        
+        .tech-card .description {
+            color: #555;
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+        
+        .tech-card .difficulty {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+        }
+        
+        .difficulty.basic {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .difficulty.intermediate {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .difficulty.advanced {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .learning-path {
+            background: #e7f3ff;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .learning-path h3 {
+            color: #0066cc;
+            margin-bottom: 15px;
+        }
+        
+        .learning-path ol {
+            margin-left: 20px;
+        }
+        
+        .learning-path li {
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        .tag {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            margin-right: 5px;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎮 AlphaStar 技术学习清单</h1>
+            <p>深度强化学习与多智能体系统核心技术</p>
+        </header>
+        
+        <div class="content">
+            <!-- 核心强化学习算法 -->
+            <div class="section">
+                <h2>🧠 核心强化学习算法</h2>
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <h3>优势演员-评论家算法</h3>
+                        <div class="english">Advantage Actor-Critic (A2C/A3C)</div>
+                        <div class="description">
+                            策略梯度算法的核心，结合了策略网络（Actor）和价值网络（Critic），通过优势函数减少方差。
+                        </div>
+                        <span class="difficulty intermediate">中级</span>
+                        <div>
+                            <span class="tag">策略梯度</span>
+                            <span class="tag">价值函数</span>
+                        </div>
+                    </div>
+                    
+                    <div class="tech-card">
+                        <h3>离策略学习</h3>
+                        <div class="english">Off-policy Learning</div>
+                        <div class="description">
+                            使用先前策略生成的经验来更新当前策略，允许从重放缓冲中学习，提高样本效率。
+                        </div>
+                        <span class="difficulty intermediate">中级</span>
+                        <div>
+                            <span class="tag">经验重放</span>
+                            <span class="tag">样本效率</span>
+                        </div>
+                    </div>
+                    
+                    <div class="tech-card">
+                        <h3>时序差异学习 TD(λ)</h3>
+                        <div class="english">Temporal Difference Learning</div>
+                        <div class="description">
+                            结合蒙特卡洛和动态规划的优点，通过自举（bootstrapping）更新价值估计，λ参数控制多步回报的权重。
+                        </div>
+                        <span class="difficulty basic">基础</span>
+                        <div>
+                            <span class="tag">价值估计</span>
+                            <span class="tag">自举</span>
+                        </div>
+                    </div>
+                    
+                    <div class="tech-card">
+                        <h3>V-trace 截断重要性采样</h3>
+                        <div class="english">V-trace Truncated Importance Sampling</div>
+                        <div class="description">
+                            DeepMind 提出的离策略修正技术，通过截断重要性权重来稳定训练，适用于分布式强化学习。
+                        </div>
+                        <span class="difficulty advanced">高级</span>
+                        <div>
+                            <span class="tag">重要性采样</span>
+                            <span class="tag">离策略修正</span>
+                        </div>
+                    </div>
+                    
+                    <div class="tech-card">
+                        <h3>UPGO 自我模仿算法</h3>
+                        <div class="english">Upgoing Policy Gradient Optimization</div>
+                        <div class="description">
+                            AlphaStar 创新算法，引导策略朝向奖励优于平均水平的轨迹，加速学习有效策略。
+                        </div>
+                        <span class="difficulty advanced">高级</span>
+                        <div>
+                            <span class="tag">策略优化</span>
+                            <span class="tag">轨迹选择</span>
+                        </div>
+                    </div>
+                    
+                    <div class="tech-card">
+                        <h3>重放缓冲</h3>
+                        <div class="english">Replay Buffer / Experience Replay</div>
+                        <div class="description">
+                            存储历史经验的数据结构，支持异步更新和离策略学习，打破数据相关性。
+                        </div>
+                        <span class="difficulty basic">基础</span>
+                        <div>
+                            <span class="tag">经验存储</span>
+                            <span class="tag">数据复用</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 多智能体与博弈论 -->
+            <div class="section">
+                <h2>🤝 多智能体与博弈论</h2>
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <h3>联盟训练</h3>
+                        <div class="english">League Training</div>
+                        <div class="description">
+                            AlphaStar 核心创新，通过维护多样化智能体联盟进行训练，避免策略循环，促进持续进步。
+                        </div>
+                        <span class="difficulty advanced">高级</span>
+                        <div>
+                            <span class="tag">多智能体</span>
+                            <span class="tag">策略多样性</span>
+                        </div>
+                    </div>
+                    
+                    <div class="tech-card">
+                        <h3>自玩算法</h3>
+                        <div class="english">Self-play</div>
+                        <div class="description">
+                            智能体与自身的历史版本对战，是 AlphaGo 和 AlphaZero 的核心训练方法，学习速度快但可能陷入循环。
+                        </div>
+                        <span class="difficulty intermediate">中级</span>
+                        <div>
+                            <span class="tag">自我对弈</span>
+                            <span class="tag">策略迭代</span>
+                        </div>
+                    </div>
+                    
+                    <div class="tech-card">
+                        <h3>虚构自玩 FSP</h3>
+                        <div class="english">Fictitious Self-Play</div>
+                        <div class="description">
+                            计算针对所有先前策略均匀混合物的最佳响应，在双人零和博弈中收敛于纳什均衡。
+                        </div>
+                        <span class="difficulty advanced">高级</span>
+                        <div>
+                            <span class="tag">博弈论</span>
+                            <span class="tag">纳什均衡</span>
+                        </div>
+                    </div>
+                    
+                    <div class="tech-card">
+                        <h3>优先级虚拟自玩 PFSP</h3>
+                        <div class="english">Prioritized Fictitious Self-Play</div>
+                        <div class="description">
+                            AlphaStar 改进的 FSP，根据对手胜率动态调整对战概率，优先与最具挑战性的对手训练。
+                        </div>
+                        <span class="difficulty advanced">高级</span>
+                        <div>
+                            <span class="tag">优先级采样</span>
+                            <span class="tag">对手选择</span>
+                        </div>
+                    </div>
+                    
+                    <div class="tech-card">
+                        <h3>纳什均衡</h3>
+                        <div class="english">Nash Equilibrium</div>
+                        <div class="description">
+                            博弈论核心概念，所有参与者都无法通过单方面改变策略获得更好收益的状态。
+                        </div>
+                        <span class="difficulty intermediate">中级</span>
+                        <div>
+                            <span class="tag">博弈论</span>
+                            <span class="tag">均衡解</span>
+                        </div>
+                    </div>
+                    
+                    <div class="tech-card">
+                        <h3>多智能体强化学习</h3>
+                        <div class="english">Multi-agent Reinforcement Learning (MARL)</div>
+                        <div class="description">
+                            多个智能体在共享环境中交互学习，涉及合作、竞争和混合场景，比单智能体更复杂。
+                        </div>
+                        <span class="difficulty advanced">高级</span>
+                        <div>
+                            <span class="tag">多智能体</span>
+                            <span class="tag">交互学习</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 监督学习与探索 -->
+            <div class="section">
+                <h2>🔍 监督学习与探索策略</h2>
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <h3>监督学习预训练</h3>
+                        <div class="english">Supervised Learning Pre-training</div>
+                        <div class="description">
+                            使用人类玩家数据进行初始化，为强化学习提供良好起点，加速收敛并增强策略多样性。
+                        </div>
+                        <span class="difficulty basic">基础</span>
+                        <div>
+                            <span class="tag">模仿学习</span>
+                            <span class="tag">预训练</span>
+                        </div>
+                    </div>
+                    
+                    <div class="tech-card">
+                        <h3>条件约束探索</h3>
+                        <div class="english">Conditional Exploration with Statistics z</div>
+                        <div class="description">
+                            根据统计量 z 对智能体进行条件约束，引导探索多样化策略，避免过早收敛到局部最优。
+                        </div>
+                        <span class="difficulty intermediate">中级</span>
+                        <div>
+                            <span class="tag">探索策略</span>
+                            <span class="tag">策略多样性</span>
+                        </div>
+                    </div>
+                    
+                    <div class="tech-card">
+                        <h3>人类数据引导探索</h3>
+                        <div class="english">Human Data Guided Exploration</div>
+                        <div class="description">
+                            利用人类玩家数据引导探索，确保训练过程中持续探索有效策略，避免遗忘已知有效策略。
+                        </div>
+                        <span class="difficulty intermediate">中级</span>
+                        <div>
+                            <span class="tag">人类数据</span>
+                            <span class="tag">探索引导</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 智能体类型 -->
+            <div class="section">
+                <h2>🤖 联盟智能体类型</h2>
+                <div class="tech-grid">
+                    <div class="tech-card">
+                        <h3>主智能体</h3>
+                        <div class="english">Main Agent</div>
+                        <div class="description">
+                            使用 PFSP 机制，优先与最具挑战性的对手对战，是联盟中的核心智能体，目标是达到最强水平。
+                        </div>
+                        <span class="difficulty intermediate">中级</span>
+                        <div>
+                            <span class="tag">核心智能体</span>
+                            <span class="tag">PFSP</span>
+                        </div>
+                    </div>
+                    
+                    <div class="tech-card">
+                        <h3>主攻击型智能体</h3>
+                        <div class="english">Main Exploiter Agent</div>
+                        <div class="description">
+                            专门针对主智能体训练，发现其潜在漏洞，促使主智能体改进弱点，定期重新初始化保持多样性。
+                        </div>
+                        <span class="difficulty intermediate">中级</span>
+                        <div>
+                            <span class="tag">漏洞发现</span>
+                            <span class="tag">对抗训练</span>
+                        </div>
+                    </div>
+                    
+                    <div class="tech-card">
+                        <h3>联盟攻击型智能体</h3>
+                        <div class="english">League Exploiter Agent</div>
+                        <div class="description">
+                            针对整个联盟训练，发现系统性弱点，使用 PFSP 但不被主攻击型智能体针对，增强联盟整体鲁棒性。
+                        </div>
+                        <span class="difficulty intermediate">中级</span>
+                        <div>
+                            <span class="tag">系统性弱点</span>
+                            <span class="tag">鲁棒性</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 学习路径 -->
+            <div class="section">
+                <h2>📚 推荐学习路径</h2>
+                <div class="learning-path">
+                    <h3>🎯 初学者路径（1-2个月）</h3>
+                    <ol>
+                        <li><strong>强化学习基础</strong>：马尔可夫决策过程（MDP）、价值函数、策略</li>
+                        <li><strong>时序差异学习</strong>：TD(0)、TD(λ)、Q-learning</li>
+                        <li><strong>策略梯度方法</strong>：REINFORCE、Actor-Critic</li>
+                        <li><strong>经验重放</strong>：DQN、重放缓冲机制</li>
+                        <li><strong>监督学习</strong>：神经网络基础、模仿学习</li>
+                    </ol>
+                </div>
+                
+                <div class="learning-path">
+                    <h3>🚀 进阶路径（2-3个月）</h3>
+                    <ol>
+                        <li><strong>高级策略梯度</strong>：A2C、A3C、PPO、TRPO</li>
+                        <li><strong>离策略算法</strong>：重要性采样、V-trace、IMPALA</li>
+                        <li><strong>自玩算法</strong>：AlphaGo Zero、AlphaZero 论文</li>
+                        <li><strong>博弈论基础</strong>：纳什均衡、零和博弈、最佳响应</li>
+                        <li><strong>探索策略</strong>：ε-greedy、UCB、Thompson Sampling</li>
+                    </ol>
+                </div>
+                
+                <div class="learning-path">
+                    <h3>🏆 专家路径（3-6个月）</h3>
+                    <ol>
+                        <li><strong>多智能体强化学习</strong>：MARL 框架、合作与竞争</li>
+                        <li><strong>虚构自玩</strong>：FSP、PFSP、纳什均衡收敛</li>
+                        <li><strong>联盟训练</strong>：AlphaStar 论文深度阅读</li>
+                        <li><strong>大规模分布式训练</strong>：IMPALA、Ape-X、R2D2</li>
+                        <li><strong>实战项目</strong>：实现简化版 AlphaStar 或类似系统</li>
+                    </ol>
+                </div>
+            </div>
+            
+            <!-- 推荐资源 -->
+            <div class="section">
+                <h2>📖 推荐学习资源</h2>
+                <div class="learning-path">
+                    <h3>📚 经典教材</h3>
+                    <ol>
+                        <li><strong>Reinforcement Learning: An Introduction</strong> - Sutton & Barto（强化学习圣经）</li>
+                        <li><strong>Deep Reinforcement Learning Hands-On</strong> - Maxim Lapan</li>
+                        <li><strong>Multi-Agent Reinforcement Learning</strong> - Stefano V. Albrecht 等</li>
+                    </ol>
+                </div>
+                
+                <div class="learning-path">
+                    <h3>🎓 在线课程</h3>
+                    <ol>
+                        <li><strong>David Silver 强化学习课程</strong>（UCL，DeepMind 研究员）</li>
+                        <li><strong>CS285: Deep Reinforcement Learning</strong>（UC Berkeley）</li>
+                        <li><strong>Spinning Up in Deep RL</strong>（OpenAI 教程）</li>
+                    </ol>
+                </div>
+                
+                <div class="learning-path">
+                    <h3>📄 必读论文</h3>
+                    <ol>
+                        <li><strong>AlphaStar: Mastering StarCraft II</strong> - DeepMind (2019)</li>
+                        <li><strong>IMPALA: Scalable Distributed Deep-RL</strong> - DeepMind (2018)</li>
+                        <li><strong>AlphaGo Zero</strong> - DeepMind (2017)</li>
+                        <li><strong>Proximal Policy Optimization (PPO)</strong> - OpenAI (2017)</li>
+                        <li><strong>Asynchronous Methods for Deep RL (A3C)</strong> - DeepMind (2016)</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>💡 提示：建议按照学习路径循序渐进，每个技术都配合代码实践加深理解</p>
+            <p>生成时间：2026-05-08 | 基于 AlphaStar 论文提取</p>
+        </footer>
+    </div>
+</body>
+</html>
