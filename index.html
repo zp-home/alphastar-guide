@@ -45,6 +45,26 @@
             opacity: 0.9;
         }
         
+        .nav-link {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 30px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
         .content {
             padding: 40px;
         }
@@ -171,6 +191,7 @@
         <header>
             <h1>🎮 AlphaStar 技术学习清单</h1>
             <p>深度强化学习与多智能体系统核心技术</p>
+            <a href="https://zp-home.github.io/rl-learning-roadmap/" class="nav-link">← 返回学习路径</a>
         </header>
         
         <div class="content">
@@ -506,6 +527,9 @@
         <footer>
             <p>💡 提示：建议按照学习路径循序渐进，每个技术都配合代码实践加深理解</p>
             <p>生成时间：2026-05-08 | 基于 AlphaStar 论文提取</p>
+            <p style="margin-top: 15px;">
+                <a href="https://zp-home.github.io/rl-learning-roadmap/" style="color: white; text-decoration: underline;">→ 查看完整学习路径</a>
+            </p>
         </footer>
     </div>
 </body>
